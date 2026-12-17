@@ -156,7 +156,7 @@
   right: 18px;
 }
 
-/* 聖誕帽：錨點高度為 0，不影響原本排版 */
+/* 聖誕帽：斜戴在大頭貼圓框左上緣，不對照片；錨點高度為 0，不影響原本排版 */
 .xmas-hat-anchor {
   position: relative;
   width: 132px;
@@ -166,10 +166,11 @@
 
 .xmas-hat {
   position: absolute;
-  left: 56px;
-  top: -150px;
-  width: 78px;
-  transform: rotate(16deg);
+  left: -14px;
+  top: -146px;
+  width: 72px;
+  transform: rotate(-40deg);
+  transform-origin: 32px 54px;
   filter: drop-shadow(0 4px 6px rgba(46, 16, 101, 0.3));
 }
 
