@@ -102,7 +102,7 @@
   to { opacity: 1; transform: scale(1.1); }
 }
 
-/* 卡片橫幅：燈串與兩棵小樹 */
+/* 卡片橫幅：燈串 */
 .theme-christmas .card-banner {
   position: relative;
 }
@@ -142,20 +142,6 @@
   to { opacity: 0.35; box-shadow: none; }
 }
 
-.xmas-tree-mini {
-  position: absolute;
-  bottom: 0;
-  line-height: 0;
-}
-
-.xmas-tree-left {
-  left: 14px;
-}
-
-.xmas-tree-right {
-  right: 18px;
-}
-
 /* 聖誕帽：斜戴在大頭貼圓框右上緣，不對照片；錨點高度為 0，不影響原本排版 */
 .xmas-hat-anchor {
   position: relative;
@@ -166,11 +152,10 @@
 
 .xmas-hat {
   position: absolute;
-  right: -17px;
-  top: -149px;
+  right: 0;
+  top: -166px;
   width: 77px;
-  /* 左上版本左右鏡像：帽尖一樣朝大頭貼中央下垂 */
-  transform: rotate(40deg) scaleX(-1);
+  transform: rotate(28deg);
   transform-origin: 42px 57px;
   filter: drop-shadow(0 4px 6px rgba(46, 16, 101, 0.3));
 }

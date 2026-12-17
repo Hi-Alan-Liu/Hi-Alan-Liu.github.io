@@ -1,5 +1,5 @@
 /*
- * 聖誕主題：飄雪、聖誕老人雪橇、大頭貼聖誕帽、橫幅燈串、聖誕樹
+ * 聖誕主題：飄雪、聖誕老人雪橇、大頭貼聖誕帽、橫幅燈串、左下角聖誕樹
  * 角色採 Q 版胖胖風格（參考 Tsum Tsum）：圓滾滾造型、深色粗描邊、豆豆眼加腮紅
  * 所有元素都由 mount 動態加入、unmount 全數移除，不改動原本的頁面結構
  */
@@ -227,8 +227,6 @@
       var banner = document.querySelector('.card-banner');
       if (banner) {
         buildLights(banner);
-        add(banner, el('div', 'xmas-tree-mini xmas-tree-left', treeSvg(44)));
-        add(banner, el('div', 'xmas-tree-mini xmas-tree-right', treeSvg(36)));
       }
 
       // 帽子錨點放在大頭貼正後方（高度 0），帽子再往上定位到大頭貼右上緣
