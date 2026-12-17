@@ -75,48 +75,20 @@
   to { transform: translateY(3px); }
 }
 
-/* 大樹與聖誕老人只在兩側有留白的寬螢幕出現，左右各站一個 */
-.xmas-tree-big,
-.xmas-santa-big {
+/* 大樹只在兩側有留白的寬螢幕出現 */
+.xmas-tree-big {
   display: none;
   position: absolute;
+  left: max(24px, calc(50% - 14rem - 200px));
   bottom: 28px;
   line-height: 0;
   filter: drop-shadow(0 10px 14px rgba(94, 44, 237, 0.2));
 }
 
-.xmas-tree-big {
-  left: max(24px, calc(50% - 14rem - 200px));
-}
-
-.xmas-santa-big {
-  right: max(24px, calc(50% - 14rem - 200px));
-  animation: xmas-bounce 2.4s ease-in-out infinite;
-}
-
 @media (min-width: 960px) {
-  .xmas-tree-big,
-  .xmas-santa-big {
+  .xmas-tree-big {
     display: block;
   }
-}
-
-/* 聖誕老人輕輕彈跳＋揮手 */
-@keyframes xmas-bounce {
-  0%, 100% { transform: translateY(0) scale(1, 1); }
-  45% { transform: translateY(-8px) scale(0.98, 1.02); }
-  60% { transform: translateY(0) scale(1.03, 0.97); }
-}
-
-.xmas-wave {
-  transform-box: fill-box;
-  transform-origin: 0% 100%;
-  animation: xmas-wave 0.8s ease-in-out infinite alternate;
-}
-
-@keyframes xmas-wave {
-  from { transform: rotate(-10deg) translateY(2px); }
-  to { transform: rotate(18deg) translateY(-8px); }
 }
 
 .xmas-star {
@@ -184,7 +156,7 @@
   right: 18px;
 }
 
-/* 聖誕帽：斜戴在大頭貼圓框左上緣，不對照片；錨點高度為 0，不影響原本排版 */
+/* 聖誕帽：斜戴在大頭貼圓框右上緣，不對照片；錨點高度為 0，不影響原本排版 */
 .xmas-hat-anchor {
   position: relative;
   width: 132px;
@@ -194,11 +166,12 @@
 
 .xmas-hat {
   position: absolute;
-  left: -17px;
+  right: -17px;
   top: -149px;
   width: 77px;
-  transform: rotate(-40deg);
-  transform-origin: 35px 57px;
+  /* 左上版本左右鏡像：帽尖一樣朝大頭貼中央下垂 */
+  transform: rotate(40deg) scaleX(-1);
+  transform-origin: 42px 57px;
   filter: drop-shadow(0 4px 6px rgba(46, 16, 101, 0.3));
 }
 
@@ -230,9 +203,7 @@
   }
 
   .xmas-bulb,
-  .xmas-star,
-  .xmas-santa-big,
-  .xmas-wave {
+  .xmas-star {
     animation: none;
   }
 }

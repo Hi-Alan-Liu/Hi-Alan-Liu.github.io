@@ -1,5 +1,5 @@
 /*
- * 聖誕主題：飄雪、聖誕老人雪橇、大頭貼聖誕帽、橫幅燈串、聖誕樹與聖誕老人
+ * 聖誕主題：飄雪、聖誕老人雪橇、大頭貼聖誕帽、橫幅燈串、聖誕樹
  * 角色採 Q 版胖胖風格（參考 Tsum Tsum）：圓滾滾造型、深色粗描邊、豆豆眼加腮紅
  * 所有元素都由 mount 動態加入、unmount 全數移除，不改動原本的頁面結構
  */
@@ -45,8 +45,8 @@
       '</svg>';
   }
 
-  // 聖誕老人：一顆圓滾滾的頭，紅帽、白鬍子（畫在 120x130 的座標內；wave 時右手會揮動）
-  function santaArt(wave) {
+  // 聖誕老人：一顆圓滾滾的頭，紅帽、白鬍子（畫在 120x130 的座標內）
+  function santaArt() {
     var clip = 'xmas-santa-clip-' + (++uid);
     return '<defs><clipPath id="' + clip + '"><circle cx="60" cy="74" r="44"/></clipPath></defs>' +
       '<g stroke="' + INK + '" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">' +
@@ -74,15 +74,9 @@
       '<circle cx="60" cy="83" r="5" fill="#ff9e80" stroke="' + INK + '" stroke-width="2.5"/>' +
       // 手套
       '<g stroke="' + INK + '" stroke-width="3.5">' +
-      '<circle' + (wave ? ' class="xmas-wave"' : '') + ' cx="108" cy="86" r="9" fill="#2ea85c"/>' +
+      '<circle cx="108" cy="86" r="9" fill="#2ea85c"/>' +
       '<circle cx="12" cy="92" r="9" fill="#2ea85c"/>' +
       '</g>';
-  }
-
-  // 站立的聖誕老人（size 為寬度 px，高度依比例）
-  function santaSvg(size) {
-    return '<svg viewBox="-2 -2 124 134" width="' + size + '" height="' + Math.round(size * 134 / 124) + '" aria-hidden="true">' +
-      santaArt(true) + '</svg>';
   }
 
   // 麋鹿：圓滾滾的身體、臉朝右；lead 為帶頭的紅鼻子魯道夫
@@ -124,7 +118,7 @@
       '<path d="M12 74 C6 52 16 36 32 36 C48 36 56 52 50 74 Z" fill="#a8693a"/>' +
       '</g>' +
       // 聖誕老人縮小坐進雪橇
-      '<g transform="translate(42 4) scale(0.6)">' + santaArt(false) + '</g>' +
+      '<g transform="translate(42 4) scale(0.6)">' + santaArt() + '</g>' +
       // 雪橇車身與滑板
       '<g stroke="' + INK + '" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">' +
       '<path d="M32 98 L32 108 M98 98 L98 108" fill="none"/>' +
@@ -225,7 +219,6 @@
       var layer = add(document.body, el('div', 'xmas-layer'));
       layer.setAttribute('aria-hidden', 'true');
       add(layer, el('div', 'xmas-tree-big', treeSvg(130)));
-      add(layer, el('div', 'xmas-santa-big', santaSvg(120)));
       if (!ctx.reducedMotion) {
         buildSnow(layer);
         add(layer, el('div', 'xmas-sleigh', sleighSvg()));
@@ -238,7 +231,7 @@
         add(banner, el('div', 'xmas-tree-mini xmas-tree-right', treeSvg(36)));
       }
 
-      // 帽子錨點放在大頭貼正後方（高度 0），帽子再往上定位到大頭貼左上緣
+      // 帽子錨點放在大頭貼正後方（高度 0），帽子再往上定位到大頭貼右上緣
       var avatar = document.querySelector('.avatar');
       if (avatar) {
         var anchor = el('div', 'xmas-hat-anchor', '<div class="xmas-hat">' + hatSvg() + '</div>');
