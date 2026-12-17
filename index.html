@@ -53,7 +53,7 @@
             <i class="fa-solid fa-phone"></i>
             <div class="title-btn-text">致電</div>
           </a>
-          <a class="btn btn-light mx-1 text-secondary" href="mailto:pa013971@gmail.com">
+          <a class="btn btn-light mx-1 text-secondary js-mail" href="#" data-m="moc~liamg|179310ap">
             <i class="fa-solid fa-envelope"></i>
             <div class="title-btn-text">郵件</div>
           </a>
@@ -131,6 +131,13 @@
       document.querySelectorAll('.js-tel').forEach(function (el) {
         el.addEventListener('click', function () {
           el.href = 'tel:' + el.dataset.t.split('').reverse().join('').replace(/\./g, '');
+        });
+      });
+
+      // Email 防爬蟲：反轉並替換 @ 與 . 存放，點擊時才組出 mailto: 連結
+      document.querySelectorAll('.js-mail').forEach(function (el) {
+        el.addEventListener('click', function () {
+          el.href = 'mailto:' + el.dataset.m.split('').reverse().join('').replace('|', '@').replace(/~/g, '.');
         });
       });
     </script>
