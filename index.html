@@ -12,65 +12,62 @@
     <meta property="og:image" content="https://hi-alan-liu.github.io/assets/images/avatar.jpg">
     <title>劉穎｜Alan Liu</title>
     <link rel="shortcut icon" href="assets/images/favicon.png" type="image/png">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <meta name="theme-color" content="#5e2ced">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <!--====== Style css ======-->
     <link rel="stylesheet" href="assets/css/style.css">
   </head>
   <body>
-    <div class="container text-center d-flex justify-content-evenly my-4">
-      <div class="card p-4 bg-warning">
+    <main class="page">
+      <div class="profile-card">
+        <div class="card-banner"></div>
 
-        <div class="justify-content-evenly">
-          <img src="assets/images/avatar.jpg" class="rounded-circle" alt="Avatar" height="150" width="150">
+        <img src="assets/images/avatar.jpg" class="avatar" alt="劉穎 Alan Liu" height="132" width="132">
+
+        <h1 class="name">劉穎 <span class="divider">|</span> <span class="grad-text">Alan</span></h1>
+        <p class="role">全端工程師｜Full-Stack Engineer</p>
+
+        <div class="tags">
+          <span>ASP.NET</span>
+          <span>Vue.js</span>
+          <span>Ruby on Rails</span>
+          <span>AWS</span>
+          <span>GCP</span>
         </div>
-  
-        <h3 class="mt-3 fw-bold text-orange" style="color: #604C3F;">劉穎 | Alan</h3>
 
-        <p class="text-secondary fw-bold">全端工程師｜Full-Stack Engineer</p>
-
-        <p>
-          <span class="badge text-bg-primary m-1">ASP.NET</span>
-          <span class="badge text-bg-success m-1">Vue.js</span>
-          <span class="badge text-bg-danger m-1">Ruby on Rails</span>
-          <span class="badge text-bg-dark m-1">AWS</span>
-          <span class="badge text-bg-info m-1">GCP</span>
+        <p class="intro">
+          8 年全端開發經驗，從需求到上線一手包辦。<br>
+          歡迎工作機會與專案合作洽詢。
         </p>
 
-        <div class="mx-1 mb-3 text-secondary">
-          <span>8 年全端開發經驗，從需求到上線一手包辦。</span><br>
-          <span>歡迎工作機會與專案合作洽詢。</span>
-        </div>
-
-        <div class="services mb-3">
+        <div class="services">
           <div class="service-item"><i class="fa-solid fa-laptop-code"></i><span>網站開發</span></div>
           <div class="service-item"><i class="fa-solid fa-mobile-screen-button"></i><span>App 開發</span></div>
           <div class="service-item"><i class="fa-solid fa-server"></i><span>後台系統</span></div>
         </div>
 
-        <div class="mb-2 contact">
-          <a class="btn btn-light mx-1 text-secondary js-tel" href="#" data-t="629.036.809.688+">
-            <i class="fa-solid fa-phone"></i>
-            <div class="title-btn-text">致電</div>
+        <div class="contact">
+          <a class="btn-ghost js-tel" href="#" data-t="629.036.809.688+">
+            <i class="fa-solid fa-phone"></i> 致電
           </a>
-          <a class="btn btn-light mx-1 text-secondary js-mail" href="#" data-m="moc~liamg|179310ap">
-            <i class="fa-solid fa-envelope"></i>
-            <div class="title-btn-text">郵件</div>
+          <a class="btn-primary js-mail" href="#" data-m="moc~liamg|179310ap">
+            <i class="fa-solid fa-envelope"></i> 寄信給我
           </a>
         </div>
 
-        <hr>
-
-        <a href="https://hi-alan-liu.github.io/profile/" class="btn btn-light social-icon-wrap text-secondary" target="_blank" rel="noopener">
-          <i class="fa-solid fa-user fa-lg"></i>
-          <span class="social-text change-social-text fw-bolder">自我介紹｜經歷與技能</span>
+        <a href="https://hi-alan-liu.github.io/profile/" class="link-btn" target="_blank" rel="noopener">
+          <i class="fa-solid fa-user link-icon"></i>
+          <span class="link-text">自我介紹｜經歷與技能</span>
           <i class="fa-solid fa-angle-right"></i>
         </a>
 
-        <h6 class="section-title text-secondary fw-bold">作品</h6>
+        <h2 class="section-title">作品</h2>
 
-        <div class="btn btn-light work-card work-card-static text-secondary">
-          <i class="fa-solid fa-fish work-icon"></i>
+        <div class="link-btn work-card work-card-static">
+          <i class="fa-solid fa-fish link-icon"></i>
           <span class="work-text">
             <span class="work-name">FishNote 記帳養魚</span>
             <span class="work-desc">Android App｜記帳就能養魚、升級魚缸</span>
@@ -78,8 +75,8 @@
           <span class="badge-soon">即將上架</span>
         </div>
 
-        <a href="https://hi-alan-liu.github.io/beyblade-champion/" class="btn btn-light work-card text-secondary" target="_blank" rel="noopener">
-          <i class="fa-solid fa-trophy work-icon"></i>
+        <a href="https://hi-alan-liu.github.io/beyblade-champion/" class="link-btn work-card" target="_blank" rel="noopener">
+          <i class="fa-solid fa-trophy link-icon"></i>
           <span class="work-text">
             <span class="work-name">陀螺配置產生器</span>
             <span class="work-desc">Web 工具｜編排比賽配置卡，一鍵輸出圖片</span>
@@ -87,8 +84,8 @@
           <i class="fa-solid fa-angle-right"></i>
         </a>
 
-        <a href="https://hi-alan-liu.github.io/quarto-board/" class="btn btn-light work-card text-secondary" target="_blank" rel="noopener">
-          <i class="fa-solid fa-chess-board work-icon"></i>
+        <a href="https://hi-alan-liu.github.io/quarto-board/" class="link-btn work-card" target="_blank" rel="noopener">
+          <i class="fa-solid fa-chess-board link-icon"></i>
           <span class="work-text">
             <span class="work-name">Quarto 桌遊 AI 對戰</span>
             <span class="work-desc">Web 遊戲｜在瀏覽器和 AI 對奕</span>
@@ -96,41 +93,39 @@
           <i class="fa-solid fa-angle-right"></i>
         </a>
 
-        <h6 class="section-title text-secondary fw-bold">更多</h6>
+        <h2 class="section-title">更多</h2>
 
-
-        <a href="https://github.com/Hi-Alan-Liu" class="btn btn-light social-icon-wrap text-secondary" target="_blank" rel="noopener">
-          <i class="fa-brands fa-square-github fa-xl"></i>
-          <span class="social-text change-social-text fw-bolder">Github</span>
+        <a href="https://github.com/Hi-Alan-Liu" class="link-btn" target="_blank" rel="noopener">
+          <i class="fa-brands fa-github link-icon"></i>
+          <span class="link-text">GitHub</span>
           <i class="fa-solid fa-angle-right"></i>
         </a>
 
-        <a href="https://hi-alan-liu.github.io/blog/" class="btn btn-light social-icon-wrap text-secondary" target="_blank" rel="noopener">
-          <i class="fa-solid fa-book fa-lg"></i>
-          <span class="social-text change-social-text fw-bolder">技術部落格</span>
+        <a href="https://hi-alan-liu.github.io/blog/" class="link-btn" target="_blank" rel="noopener">
+          <i class="fa-solid fa-book link-icon"></i>
+          <span class="link-text">技術部落格</span>
           <i class="fa-solid fa-angle-right"></i>
         </a>
 
-        <a href="https://hi-alan-liu.github.io/profile/assets/resume/Alan-Liu-Resume.pdf" class="btn btn-light social-icon-wrap text-secondary" target="_blank" rel="noopener">
-          <i class="fa-solid fa-file-arrow-down fa-lg"></i>
-          <span class="social-text change-social-text fw-bolder">下載履歷 PDF</span>
+        <a href="https://hi-alan-liu.github.io/profile/assets/resume/Alan-Liu-Resume.pdf" class="link-btn" target="_blank" rel="noopener">
+          <i class="fa-solid fa-file-arrow-down link-icon"></i>
+          <span class="link-text">下載履歷 PDF</span>
           <i class="fa-solid fa-angle-right"></i>
         </a>
 
-        <a href="https://line.me/ti/p/bUHH742a3s" class="btn btn-light social-icon-wrap text-secondary" target="_blank" rel="noopener">
-          <i class="fa-brands fa-line fa-xl"></i>
-          <span class="social-text change-social-text fw-bolder">Line 聯絡</span>
+        <a href="https://line.me/ti/p/bUHH742a3s" class="link-btn" target="_blank" rel="noopener">
+          <i class="fa-brands fa-line link-icon"></i>
+          <span class="link-text">LINE 聯絡</span>
           <i class="fa-solid fa-angle-right"></i>
         </a>
 
-        <div class="life-links mt-2">
-          <a href="https://www.facebook.com/profile.php?id=100000406351114" class="text-secondary" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-square-facebook fa-xl"></i></a>
-          <a href="https://instagram.com/alan_jun_cat" class="text-secondary" target="_blank" rel="noopener" aria-label="Pets Instagram"><i class="fa-brands fa-square-instagram fa-xl"></i></a>
-          <a href="https://www.youtube.com/@Alan-Tw" class="text-secondary" target="_blank" rel="noopener" aria-label="Game YouTube"><i class="fa-brands fa-square-youtube fa-xl"></i></a>
+        <div class="life-links">
+          <a href="https://www.facebook.com/profile.php?id=100000406351114" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://instagram.com/alan_jun_cat" target="_blank" rel="noopener" aria-label="Pets Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.youtube.com/@Alan-Tw" target="_blank" rel="noopener" aria-label="Game YouTube"><i class="fa-brands fa-youtube"></i></a>
         </div>
-
       </div>
-    </div>
+    </main>
 
     <script>
       // 電話防爬蟲：號碼反轉存放，點擊時才組出 tel: 連結
@@ -147,6 +142,5 @@
         });
       });
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
   </body>
 </html>
