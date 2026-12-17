@@ -96,6 +96,21 @@
   opacity: 0.8;
 }
 
+.work-card-static {
+  pointer-events: none;
+  cursor: default;
+}
+
+.badge-soon {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgb(var(--bs-warning-rgb));
+  color: rgb(var(--bs-orange-rgb));
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .life-links a {
   margin: 0 10px;
   opacity: 0.7;
