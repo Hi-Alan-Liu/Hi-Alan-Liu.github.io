@@ -30,9 +30,8 @@
   width: var(--size);
   height: var(--size);
   border-radius: 50%;
-  background: #fff;
-  /* 淡紫光暈，雪花落在白色卡片上也看得到 */
-  box-shadow: 0 0 4px rgba(94, 44, 237, 0.45);
+  /* 實心雪球：中心白、邊緣帶淡紫，落在白色卡片上也看得到，不會像空心圓圈 */
+  background: radial-gradient(circle at 35% 35%, #fff 0 35%, #ddd2ff 100%);
   animation: xmas-sway var(--sway, 3.5s) ease-in-out infinite alternate;
 }
 
@@ -76,19 +75,48 @@
   to { transform: translateY(3px); }
 }
 
-/* 大樹只在兩側有留白的寬螢幕出現 */
-.xmas-tree-big {
+/* 大樹與聖誕老人只在兩側有留白的寬螢幕出現，左右各站一個 */
+.xmas-tree-big,
+.xmas-santa-big {
   display: none;
   position: absolute;
-  left: max(24px, calc(50% - 14rem - 190px));
-  bottom: 24px;
-  filter: drop-shadow(0 12px 20px rgba(94, 44, 237, 0.18));
+  bottom: 28px;
+  line-height: 0;
+  filter: drop-shadow(0 10px 14px rgba(94, 44, 237, 0.2));
+}
+
+.xmas-tree-big {
+  left: max(24px, calc(50% - 14rem - 200px));
+}
+
+.xmas-santa-big {
+  right: max(24px, calc(50% - 14rem - 200px));
+  animation: xmas-bounce 2.4s ease-in-out infinite;
 }
 
 @media (min-width: 960px) {
-  .xmas-tree-big {
+  .xmas-tree-big,
+  .xmas-santa-big {
     display: block;
   }
+}
+
+/* 聖誕老人輕輕彈跳＋揮手 */
+@keyframes xmas-bounce {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  45% { transform: translateY(-8px) scale(0.98, 1.02); }
+  60% { transform: translateY(0) scale(1.03, 0.97); }
+}
+
+.xmas-wave {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: xmas-wave 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes xmas-wave {
+  from { transform: rotate(-10deg) translateY(2px); }
+  to { transform: rotate(18deg) translateY(-8px); }
 }
 
 .xmas-star {
@@ -166,11 +194,11 @@
 
 .xmas-hat {
   position: absolute;
-  left: -14px;
-  top: -146px;
-  width: 72px;
+  left: -17px;
+  top: -149px;
+  width: 77px;
   transform: rotate(-40deg);
-  transform-origin: 32px 54px;
+  transform-origin: 35px 57px;
   filter: drop-shadow(0 4px 6px rgba(46, 16, 101, 0.3));
 }
 
@@ -202,7 +230,9 @@
   }
 
   .xmas-bulb,
-  .xmas-star {
+  .xmas-star,
+  .xmas-santa-big,
+  .xmas-wave {
     animation: none;
   }
 }
