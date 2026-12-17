@@ -1,0 +1,207 @@
+/* 聖誕主題：只作用在 christmas.js 動態加入的元素，以及 html.theme-christmas 底下 */
+
+/* 全畫面裝飾層 */
+.xmas-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.xmas-layer *,
+.theme-christmas .card-banner [class^="xmas-"] {
+  pointer-events: none;
+}
+
+/* 飄雪：外層負責下落，::before 負責左右搖擺 */
+.xmas-flake {
+  position: absolute;
+  top: 0;
+  animation-name: xmas-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.xmas-flake::before {
+  content: "";
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fff;
+  /* 淡紫光暈，雪花落在白色卡片上也看得到 */
+  box-shadow: 0 0 4px rgba(94, 44, 237, 0.45);
+  animation: xmas-sway var(--sway, 3.5s) ease-in-out infinite alternate;
+}
+
+@keyframes xmas-fall {
+  from { transform: translate3d(0, -5vh, 0); }
+  to { transform: translate3d(var(--drift), 105vh, 0); }
+}
+
+@keyframes xmas-sway {
+  from { transform: translateX(-6px); }
+  to { transform: translateX(6px); }
+}
+
+/* 聖誕老人雪橇：每 30 秒從左飛到右一次，其餘時間停在畫面外 */
+.xmas-sleigh {
+  position: absolute;
+  top: 9vh;
+  left: 0;
+  width: 220px;
+  animation: xmas-fly 30s linear 2s infinite both;
+  will-change: transform;
+}
+
+.xmas-sleigh svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 10px rgba(46, 16, 101, 0.25));
+  animation: xmas-bob 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes xmas-fly {
+  0% { transform: translate3d(-100%, 30px, 0) rotate(-4deg); }
+  18% { transform: translate3d(calc(50vw - 50%), 0, 0) rotate(0deg); }
+  36%,
+  100% { transform: translate3d(100vw, 24px, 0) rotate(-3deg); }
+}
+
+@keyframes xmas-bob {
+  from { transform: translateY(-3px); }
+  to { transform: translateY(3px); }
+}
+
+/* 大樹只在兩側有留白的寬螢幕出現 */
+.xmas-tree-big {
+  display: none;
+  position: absolute;
+  left: max(24px, calc(50% - 14rem - 190px));
+  bottom: 24px;
+  filter: drop-shadow(0 12px 20px rgba(94, 44, 237, 0.18));
+}
+
+@media (min-width: 960px) {
+  .xmas-tree-big {
+    display: block;
+  }
+}
+
+.xmas-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xmas-twinkle 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes xmas-twinkle {
+  from { opacity: 0.7; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1.1); }
+}
+
+/* 卡片橫幅：燈串與兩棵小樹 */
+.theme-christmas .card-banner {
+  position: relative;
+}
+
+/* 橫幅變成定位元素後會蓋住大頭貼，大頭貼也要定位才能維持在上層 */
+.theme-christmas .avatar {
+  position: relative;
+}
+
+.xmas-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+}
+
+.xmas-lights svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.xmas-bulb {
+  position: absolute;
+  width: 7px;
+  height: 11px;
+  margin-left: -3.5px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--c);
+  box-shadow: 0 0 8px var(--c);
+  animation: xmas-blink 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes xmas-blink {
+  from { opacity: 1; }
+  to { opacity: 0.35; box-shadow: none; }
+}
+
+.xmas-tree-mini {
+  position: absolute;
+  bottom: 0;
+  line-height: 0;
+}
+
+.xmas-tree-left {
+  left: 14px;
+}
+
+.xmas-tree-right {
+  right: 18px;
+}
+
+/* 聖誕帽：錨點高度為 0，不影響原本排版 */
+.xmas-hat-anchor {
+  position: relative;
+  width: 132px;
+  height: 0;
+  margin: 0 auto;
+}
+
+.xmas-hat {
+  position: absolute;
+  left: 56px;
+  top: -150px;
+  width: 78px;
+  transform: rotate(16deg);
+  filter: drop-shadow(0 4px 6px rgba(46, 16, 101, 0.3));
+}
+
+.xmas-hat svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 手機：雪橇縮小 */
+@media (max-width: 480px) {
+  .xmas-sleigh {
+    width: 160px;
+    animation-duration: 24s;
+  }
+}
+
+/* 分頁切到背景時暫停所有動畫 */
+.xmas-paused [class^="xmas-"],
+.xmas-paused [class^="xmas-"]::before {
+  animation-play-state: paused !important;
+}
+
+/* 減少動態效果：不飛、不閃，只留靜態裝飾 */
+@media (prefers-reduced-motion: reduce) {
+  .xmas-sleigh,
+  .xmas-snow {
+    display: none;
+  }
+
+  .xmas-bulb,
+  .xmas-star {
+    animation: none;
+  }
+}
