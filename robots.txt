@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hi-alan-liu.github.io/sitemap.xml
+Sitemap: https://hialanliu.com/sitemap.xml
