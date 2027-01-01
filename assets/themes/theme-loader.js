@@ -8,7 +8,9 @@
 (function () {
   // 日期格式 MM-DD，含頭含尾；start 大於 end 代表跨年（例如 12-01 ~ 01-06）
   var THEMES = [
-    { id: 'christmas', start: '12-01', end: '01-06', label: '聖誕特效', icon: 'fa-solid fa-snowflake' }
+    { id: 'christmas', start: '12-01', end: '12-31', label: '聖誕特效', icon: 'fa-solid fa-snowflake' },
+    // 農曆春節每年日期不同（最早 1/21、元宵最晚 3/5 前後），元旦起一路掛到二月底
+    { id: 'lunar', start: '01-01', end: '02-28', label: '春節特效', icon: 'fa-solid fa-coins' }
   ];
   var STORAGE_KEY = 'seasonal-theme-off';
 

@@ -1,0 +1,217 @@
+/* 春節主題：只作用在 lunar.js 動態加入的元素，以及 html.theme-lunar 底下 */
+
+/* 全畫面裝飾層 */
+.lny-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lny-layer *,
+.theme-lunar .card-banner [class^="lny-"] {
+  pointer-events: none;
+}
+
+/* 掉落的紅包袋與金幣：外層負責下落，內層 <i> 負責搖擺或翻轉 */
+.lny-drop {
+  position: absolute;
+  top: 0;
+  width: var(--size);
+  opacity: 0.92;
+  animation-name: lny-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.lny-drop i {
+  display: block;
+  filter: drop-shadow(0 3px 4px rgba(120, 20, 10, 0.22));
+  animation: lny-sway var(--sway, 3s) ease-in-out infinite alternate;
+}
+
+.lny-drop-coin i {
+  animation: lny-spin var(--sway, 3s) linear infinite;
+}
+
+.lny-drop svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes lny-fall {
+  from { transform: translate3d(0, -8vh, 0); }
+  to { transform: translate3d(var(--drift), 106vh, 0); }
+}
+
+@keyframes lny-sway {
+  from { transform: translateX(-6px) rotate(-20deg); }
+  to { transform: translateX(6px) rotate(20deg); }
+}
+
+@keyframes lny-spin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+/* 春聯：只在卡片兩側有留白的寬螢幕出現 */
+.lny-couplet {
+  display: none;
+  position: absolute;
+  top: 84px;
+  width: 58px;
+  padding: 14px 0;
+  border: 3px solid #4a1410;
+  border-radius: 6px;
+  background: #e53935;
+  box-shadow: inset 0 0 0 3px #e53935, inset 0 0 0 5px #ffd54f, 0 10px 18px rgba(120, 20, 10, 0.22);
+  color: #2b0f0a;
+  font-family: "Noto Serif TC", "PMingLiU", "Songti TC", serif;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+}
+
+.lny-couplet span {
+  display: block;
+  padding: 9px 0;
+}
+
+.lny-couplet-left {
+  left: calc(50% - 14rem - 96px);
+  transform: rotate(-1.5deg);
+}
+
+.lny-couplet-right {
+  right: calc(50% - 14rem - 96px);
+  transform: rotate(1.5deg);
+}
+
+@media (min-width: 720px) {
+  .lny-couplet {
+    display: block;
+  }
+}
+
+/* 元寶金幣堆：寬且夠高的螢幕才出現，避免和春聯疊在一起 */
+.lny-pile {
+  display: none;
+  position: absolute;
+  left: max(24px, calc(50% - 14rem - 220px));
+  bottom: 28px;
+  line-height: 0;
+  filter: drop-shadow(0 10px 14px rgba(180, 90, 0, 0.25));
+}
+
+@media (min-width: 960px) and (min-height: 700px) {
+  .lny-pile {
+    display: block;
+  }
+}
+
+.lny-spark {
+  animation: lny-twinkle 0.9s ease-in-out infinite alternate;
+}
+
+.lny-spark-late {
+  animation-delay: 0.45s;
+}
+
+@keyframes lny-twinkle {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+/* 卡片橫幅換成紅金色，兩側掛鞭炮串 */
+.theme-lunar .card-banner {
+  position: relative;
+  background: linear-gradient(120deg, #7f0d0d, #d32f2f 55%, #ff9800);
+}
+
+/* 橫幅變成定位元素後會蓋住大頭貼，大頭貼也要定位才能維持在上層 */
+.theme-lunar .avatar {
+  position: relative;
+}
+
+.lny-crackers {
+  position: absolute;
+  top: -2px;
+  width: 38px;
+  transform-origin: 50% 0;
+  filter: drop-shadow(0 4px 5px rgba(74, 20, 16, 0.3));
+  animation: lny-swing 2.6s ease-in-out infinite alternate;
+}
+
+.lny-crackers-left {
+  left: 16px;
+}
+
+.lny-crackers-right {
+  right: 16px;
+  animation-delay: -1.3s;
+}
+
+.lny-crackers svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes lny-swing {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+
+/* 福字斗方：貼在大頭貼圓框右上緣；錨點高度為 0，不影響原本排版 */
+.lny-fu-anchor {
+  position: relative;
+  width: 132px;
+  height: 0;
+  margin: 0 auto;
+}
+
+.lny-fu {
+  position: absolute;
+  right: -2px;
+  top: -138px;
+  width: 42px;
+  height: 42px;
+  border: 2.5px solid #4a1410;
+  border-radius: 5px;
+  background: #e53935;
+  box-shadow: inset 0 0 0 2px #e53935, inset 0 0 0 3.5px #ffd54f, 0 4px 8px rgba(74, 20, 16, 0.3);
+  transform: rotate(45deg);
+}
+
+.lny-fu span {
+  display: block;
+  color: #ffd54f;
+  font-family: "Noto Serif TC", "PMingLiU", "Songti TC", serif;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 37px;
+  text-align: center;
+  transform: rotate(-45deg);
+}
+
+/* 分頁切到背景時暫停所有動畫 */
+.lny-paused [class^="lny-"],
+.lny-paused .lny-drop i {
+  animation-play-state: paused !important;
+}
+
+/* 減少動態效果：不掉落、不搖晃，只留靜態裝飾 */
+@media (prefers-reduced-motion: reduce) {
+  .lny-fall {
+    display: none;
+  }
+
+  .lny-crackers,
+  .lny-spark {
+    animation: none;
+  }
+}
